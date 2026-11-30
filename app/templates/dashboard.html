@@ -1,0 +1,16 @@
+{% extends 'base.html' %}{% block title %}Dashboard · Attendly{% endblock %}{% block page_title %}Good day, Payal <span class="title-muted">— here is your attendance overview.</span>{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><span class="eyebrow">{{ today }}</span><h2>Attendance at a glance</h2><p>Live totals are calculated from the students and sessions stored in your database.</p></div><a class="button primary" href="{{ url_for('main.attendance') }}">◎ &nbsp; Mark attendance</a></div>
+<div class="stat-grid">
+  <article class="stat-card"><span class="stat-icon indigo">♙</span><span class="stat-label">Total students</span><strong>{{ total_students }}</strong><small>Registered students</small></article>
+  <article class="stat-card"><span class="stat-icon green">✓</span><span class="stat-label">Present today</span><strong>{{ present_today }}</strong><small>{% if session_started %}Today's session recorded{% else %}No session started today{% endif %}</small></article>
+  <article class="stat-card"><span class="stat-icon orange">◷</span><span class="stat-label">Absent today</span><strong>{{ absent_today }}</strong><small>{% if session_started %}Derived from today's session{% else %}Starts after marking attendance{% endif %}</small></article>
+  <article class="stat-card"><span class="stat-icon blue">％</span><span class="stat-label">Overall attendance</span><strong>{{ '%.1f'|format(overall) }}<i>%</i></strong><small>Across held sessions</small></article>
+</div>
+<div class="split-grid">
+  <section class="panel"><div class="panel-heading"><div><span class="eyebrow">GET STARTED</span><h3>Project workflow</h3></div><span class="pill">4 steps</span></div>
+    <ol class="steps"><li><span>1</span><div><b>Register your students</b><small>Add student ID, name, department.</small></div><a href="{{ url_for('main.register_student') }}">Open →</a></li><li><span>2</span><div><b>Capture face samples</b><small>Capture several clear images with consent.</small></div><a href="{{ url_for('main.students') }}">Open →</a></li><li><span>3</span><div><b>Train the LBPH model</b><small>Learn from the captured face samples.</small></div><a href="{{ url_for('main.attendance') }}">Open →</a></li><li><span>4</span><div><b>Analyze real attendance</b><small>Explore metrics and generated charts.</small></div><a href="{{ url_for('main.analysis') }}">Open →</a></li></ol>
+  </section>
+  <section class="panel insight-panel"><span class="eyebrow">ATTENDANCE INSIGHT</span><h3>Students to follow up</h3><div class="insight-number">{{ low_count }}</div><p>students currently fall below 50% attendance, based on held sessions since enrollment.</p><a class="text-link" href="{{ url_for('main.analysis') }}">View attendance analysis →</a><div class="privacy-note">🔒 <span><b>Privacy reminder</b><br>Use only with informed consent. Keep this app on localhost.</span></div></section>
+</div>
+{% endblock %}

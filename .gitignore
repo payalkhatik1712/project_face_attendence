@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+database/*.db
+dataset/face_images/*/
+dataset/validation_faces/*/
+models/*
+reports/charts/*.png
+reports/exports/*.csv

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Attendly · Face Attendance{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('main.dashboard') }}"><span class="brand-mark">A</span><span>Attendly<small>FACE ATTENDANCE</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <a href="{{ url_for('main.dashboard') }}">◫ <span>Dashboard</span></a>
+      <a href="{{ url_for('main.register_student') }}">＋ <span>Register student</span></a>
+      <a href="{{ url_for('main.students') }}">♙ <span>Student list</span></a>
+      <a href="{{ url_for('main.attendance') }}">◎ <span>Mark attendance</span></a>
+      <a href="{{ url_for('main.records') }}">▤ <span>Attendance records</span></a>
+      <a href="{{ url_for('main.analysis') }}">⌁ <span>Attendance analysis</span></a>
+      <a href="{{ url_for('main.visualizations') }}">▥ <span>Data visualization</span></a>
+      <a href="{{ url_for('main.export_csv') }}">⇩ <span>Download CSV report</span></a>
+    </nav>
+    <div class="sidebar-foot"><span class="status-dot"></span> Local development<br><small>Face data stays on this computer</small></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar"><div><span class="eyebrow">BSc DATA SCIENCE PROJECT</span><h1>{% block page_title %}Attendance overview{% endblock %}</h1></div><div class="profile"><span class="avatar">PK</span><span>Khatik Payal Kalyan<small>Project workspace</small></span></div></header>
+    <section class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category,message in messages %}<div class="flash {{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+      {% block content %}{% endblock %}
+      <footer>Face Recognition Based Attendance &amp; Attendance Pattern Analysis · Local academic project</footer>
+    </section>
+  </main>
+</body>
+</html>
